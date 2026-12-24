@@ -22,7 +22,7 @@ latest_posts:
   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
   limit: 3 # leave blank to include all the blog posts
 ---
-I am currently a <em>Research Student</em> at the <a href="https://www.som.iitb.ac.in/" target="_blank" rel="noopener noreferrer"><strong>Shailesh J. Mehta School of Management (SJMSOM), IIT Bombay</strong></a>.
+I am currently a <em>Research Student</em> at the <a href="https://www.som.iitb.ac.in/" target="_blank" rel="noopener noreferrer">Shailesh J. Mehta School of Management (SJMSOM), IIT Bombay.
 
 During my master's at IIT Delhi, I worked under <a href="https://sites.google.com/view/joshineeraj" target="_blank" rel="noopener noreferrer">Dr. Neeraj Joshi</a> on statistical methods for middle-censored data and more broadly, problems involving missing and masked. A part of that work has been published in the <em>Journal of Statistical Computation and Simulation</em> and can be viewed <a href="https://www.tandfonline.com/doi/full/10.1080/00949655.2026.2695930" target="_blank" rel="noopener noreferrer">here</a>.
 
