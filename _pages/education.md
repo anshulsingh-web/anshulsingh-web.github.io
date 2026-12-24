@@ -14,7 +14,7 @@ nav_order: 2
 #   and keep the same spacing.
 # ==========================================================
 
-Education:
+education:
   - degree: "Research Student"
     institute: "Indian Institute of Technology Bombay"
     link: "https://www.iitb.ac.in/"
@@ -33,12 +33,16 @@ Education:
     years: "2021 - 2024"
     details: ""
 
-National level Exams:
+exams:
   - name: "UGC-NET (Statistics)"
+    link: ""
     year: "2026"
+    result: ""
 
   - name: "IIT JAM"
+    link: ""
     year: "2024"
+    result: ""
 
 # ==========================================================
 # STOP EDITING HERE (the code below is the page design)
@@ -74,7 +78,7 @@ National level Exams:
 {% for exam in page.exams %}
 <div class="exam-card">
 <h5>{% if exam.link != "" %}<a href="{{ exam.link }}" target="_blank" rel="noopener">{{ exam.name }}</a>{% else %}{{ exam.name }}{% endif %}</h5>
-<p class="exam-result">{{ exam.result }}</p>
+{% if exam.result != "" %}<p class="exam-result">{{ exam.result }}</p>{% endif %}
 <p class="edu-date">{{ exam.year }}</p>
 </div>
 {% endfor %}
