@@ -28,7 +28,7 @@ education:
     details: ""
 
   - degree: "B.Sc. (Hons.) Mathematics"
-    institute: "University of Delhi"
+    institute: "DDUC, University of Delhi"
     link: "https://www.du.ac.in/"
     years: "2021 - 2024"
     details: ""
@@ -39,7 +39,7 @@ exams:
     year: "2026"
     result: ""
 
-  - name: "IIT JAM"
+  - name: "IIT JAM (Mathematics)"
     link: ""
     year: "2024"
     result: ""
