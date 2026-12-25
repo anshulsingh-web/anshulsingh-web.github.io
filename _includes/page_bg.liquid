@@ -1,0 +1,78 @@
+<canvas id="page-bg" data-theme="{{ include.theme }}" aria-hidden="true" style="position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.2;"></canvas>
+<script>
+(function () {
+  var c = document.getElementById("page-bg");
+  if (!c) return;
+  var x = c.getContext("2d"), W, H, items = [], mouse = { x: -999, y: -999 };
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Edit the words for each page here. Shapes: paper, net, cap, tree, note, path
+  var themes = {
+    blog: { words: ["# Notes", "$E = mc^2$", "Draft…", "## Statistics", "Proof. ∎", "Why?", "read more →", "P(idea | coffee)"], shapes: ["note"] },
+    publications: { words: ["[1]", "[2, 3]", "doi: 10.1080/…", "Abstract", "@article{ }", "et al.", "R = P(Y<X)", "References"], shapes: ["paper", "net"] },
+    teaching: { words: ["for i in range(n):", "ker φ", "G/H ≅ Im φ", "O(n log n)", "while (true)", "det(A − λI) = 0", "return 0;", "Z/nZ"], shapes: ["tree", "note"] },
+    education: { words: ["B.Sc.", "M.Sc.", "2021", "2024", "2026", "∫ dx", "Q.E.D.", "ε – δ"], shapes: ["cap", "path"] }
+  };
+  var theme = themes[c.getAttribute("data-theme")] || themes.blog;
+
+  function size() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+    items = [];
+    var cols = Math.max(3, Math.round(W / 190)), rows = Math.max(4, Math.round(H / 140)), a = 0, b = 0;
+    for (var i = 0; i < cols * rows; i++) {
+      var shape = i % 3 === 0;
+      items.push({ x: (i % cols + 0.2 + Math.random() * 0.4) * W / cols, y: (Math.floor(i / cols) + 0.4 + Math.random() * 0.4) * H / rows,
+        vx: Math.random() * 0.24 - 0.12, vy: Math.random() * 0.24 - 0.12, k: Math.random() * 6,
+        shape: shape ? theme.shapes[b++ % theme.shapes.length] : "", word: shape ? "" : theme.words[a++ % theme.words.length] });
+    }
+  }
+  function path(pts) { x.beginPath(); pts.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.stroke(); }
+  function dot(a, b, r) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }
+  function paint(p, t) {
+    var a = p.x, b = p.y, k = t + p.k, i;
+    if (!p.shape) x.fillText(p.word, a, b);
+    if (p.shape === "paper") {
+      path([[a, b - 55], [a + 30, b - 55], [a + 42, b - 43], [a + 42, b], [a, b], [a, b - 55]]);
+      for (i = 0; i < 5; i++) path([[a + 7, b - 40 + i * 8], [a + 35 - (i % 2) * 9, b - 40 + i * 8]]);
+    }
+    if (p.shape === "note") {
+      for (i = 0; i < 4; i++) path([[a, b - 30 + i * 10], [a + 20 + 50 * Math.abs(Math.sin(k * 0.4 + i)), b - 30 + i * 10]]);
+    }
+    if (p.shape === "net" || p.shape === "tree") {
+      var n = [[40, -50], [18, -25], [62, -25], [6, 0], [30, 0], [74, 0]].map(function (q) { return [a + q[0], b + q[1]]; });
+      [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]].forEach(function (e) { path([n[e[0]], n[e[1]]]); });
+      n.forEach(function (q, j) { dot(q[0], q[1], Math.floor(k) % 6 === j ? 7 : 4); });
+    }
+    if (p.shape === "cap") {
+      var up = 4 * Math.sin(k);
+      path([[a, b - 30 + up], [a + 30, b - 44 + up], [a + 60, b - 30 + up], [a + 30, b - 16 + up], [a, b - 30 + up]]);
+      path([[a + 14, b - 23 + up], [a + 14, b - 8 + up], [a + 30, b - 2 + up], [a + 46, b - 8 + up], [a + 46, b - 23 + up]]);
+      path([[a + 60, b - 30 + up], [a + 60, b - 6 + up]]);
+    }
+    if (p.shape === "path") {
+      var s = [[a, b], [a + 30, b - 14], [a + 60, b - 28], [a + 90, b - 42]];
+      path(s);
+      s.forEach(function (q) { dot(q[0], q[1], 4); });
+      var f = (k * 0.25) % 1;
+      dot(a + 90 * f, b - 42 * f, 7);
+    }
+  }
+  function draw(now) {
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim();
+    x.font = "17px serif";
+    items.forEach(function (p) {
+      if (!still) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > W - 90) p.vx = -p.vx;
+      if (p.y < 60 || p.y > H) p.vy = -p.vy;
+      paint(p, now / 1000);
+      if (Math.hypot(p.x - mouse.x, p.y - mouse.y) < 190) path([[p.x, p.y], [mouse.x, mouse.y]]);
+    });
+    if (!still) requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", function () { size(); if (still) requestAnimationFrame(draw); });
+  window.addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  size();
+  requestAnimationFrame(draw);
+})();
+</script>
