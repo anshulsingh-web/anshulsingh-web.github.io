@@ -1,0 +1,73 @@
+<script>
+(function () {
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setup(canvas, kind) {
+    var x = canvas.getContext("2d"), W, H, snow = [];
+    for (var i = 0; i < 70; i++) snow.push([Math.random(), Math.random(), 1 + Math.random() * 2]);
+    function line(p) { x.beginPath(); p.forEach(function (q, i) { if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke(); }
+    function dot(a, b, r) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }
+    // Trek: ridges, summit flag, a climber on the trail, falling snow
+    function trek(t) {
+      [[0.55, 0.35], [0.7, 0.55], [0.85, 0.8]].forEach(function (r, j) {
+        var p = [];
+        for (var i = 0; i <= 12; i++) p.push([i / 12 * W, H * (r[0] + (i % 2 ? -0.12 : 0.08) * r[1] + 0.05 * Math.sin(i * 2 + j))]);
+        line(p);
+      });
+      var trail = [[0.05, 0.98], [0.3, 0.82], [0.22, 0.7], [0.55, 0.58], [0.5, 0.45], [0.78, 0.2]].map(function (p) { return [p[0] * W, p[1] * H]; });
+      x.setLineDash([4, 6]); line(trail); x.setLineDash([]);
+      var s = (t * 0.25) % 5, i = Math.floor(s), f = s - i, a = trail[i], b = trail[i + 1];
+      dot(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 5);
+      var top = trail[5];
+      line([top, [top[0], top[1] - 24], [top[0] + 18, top[1] - 18], [top[0], top[1] - 12]]);
+      x.fillText("12,500 ft", top[0] + 24, top[1]);
+      snow.forEach(function (p) { dot((p[0] * W + 12 * Math.sin(t + p[1] * 9)) % W, ((p[1] + t * 0.02 * p[2]) % 1) * H, p[2]); });
+    }
+    // Uncertainty: hidden observations and a sharpening posterior
+    function missing(t) {
+      for (var i = 0; i < 9; i++) {
+        var y = H * (0.08 + i * 0.075), a = W * (0.08 + ((i * 37) % 60) / 100);
+        if (i % 2) { line([[a, y], [a + W * 0.18, y]]); line([[a, y - 4], [a, y + 4]]); line([[a + W * 0.18, y - 4], [a + W * 0.18, y + 4]]); x.fillText("?", a + W * (0.09 + 0.07 * Math.sin(t + i)), y - 3); }
+        else dot(a + W * 0.1, y, 3.5);
+      }
+      var sd = 0.18 - 0.13 * ((t * 0.12) % 1), p = [];
+      for (var k = 0; k <= 80; k++) p.push([k / 80 * W, H - 8 - H * 0.2 * (0.1 / sd + 0.3) * Math.exp(-Math.pow((k / 80 - 0.6) / sd, 2) / 2)]);
+      line(p);
+      x.fillText("[Lᵢ, Rᵢ]", W * 0.82, H * 0.2);
+      x.fillText("p(θ|D) ∝ L(θ;D) p(θ)", W * 0.05, H * 0.85);
+    }
+    function draw(now) {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; }
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim();
+      x.font = "15px serif";
+      (kind === "trek" ? trek : missing)(now / 1000);
+      if (!still) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+  function kindOf(url) { return /kedarkantha/i.test(url) ? "trek" : /uncertainty/i.test(url) ? "missing" : ""; }
+  function add(parent, kind, css) {
+    var c = document.createElement("canvas");
+    c.setAttribute("aria-hidden", "true");
+    c.style.cssText = css + "; width:100%; height:100%; pointer-events:none; opacity:0.22;";
+    parent.appendChild(c);
+    setup(c, kind);
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    var cards = document.querySelectorAll(".post-list li");
+    if (cards.length) {
+      cards.forEach(function (li) {
+        var link = li.querySelector("a.post-title"), kind = link && kindOf(link.href);
+        if (!kind) return;
+        li.style.position = "relative";
+        li.style.minHeight = "200px";
+        li.style.overflow = "hidden";
+        add(li, kind, "position:absolute; inset:0");
+      });
+    } else if (kindOf(location.pathname)) {
+      add(document.body, kindOf(location.pathname), "position:fixed; inset:0; z-index:0");
+    }
+  });
+})();
+</script>
