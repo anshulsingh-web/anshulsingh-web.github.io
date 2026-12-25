@@ -50,3 +50,5 @@ document.querySelectorAll(".publications ol.bibliography li").forEach(function (
   title.appendChild(a);
 });
 </script>
+
+{% include page_bg.liquid theme="publications" %}
