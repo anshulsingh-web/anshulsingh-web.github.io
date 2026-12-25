@@ -40,7 +40,7 @@ My broad research interests are  statistical learning, probabilistic machine lea
     "p(θ|D)", "ELBO",                 // probabilistic machine learning
     "R(f)", "argmin",                 // statistical learning theory
     "P̲(A)", "P̄(A)",                   // imprecise probability
-    "min cᵀx", "E[cost]"              // business and operations
+    "min cᵀx", "E[cost]",              // business and operations
      "N(0,1)", "P(Y<X)"
   ];
   function size() {
