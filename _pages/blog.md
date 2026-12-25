@@ -85,8 +85,7 @@ pagination:
   <div style="text-align: center; margin-top: 40px; color: #777;">
     <i class="fa-solid fa-comments fa-2x"></i>
     <br><br>
-    <p>I am working on more articles related to mathematical/statistical theory and philosophy.</p>
-    <p>I am always open to suggestions and deep discussions on these topics. 😃</p>
+    <p>I am working on more articles and always open to suggestions, discussions on these topics. 😃</p>
   </div>
 
 </div>
@@ -94,11 +93,16 @@ pagination:
 <style>
 .post .header-bar { text-align: left; border-bottom: 0; padding: 0 0 1rem; }
 .post .header-bar h1 { color: var(--global-text-color); font-size: 2.5rem; }
-.post .header-bar h2 { font-size: 1.15rem; font-style: italic; color: var(--global-text-color-light); }
+.post .header-bar h2 { font-size: 1rem; font-style: normal; color: var(--global-text-color-light); }
 .post .post-list li { border: 1px solid var(--global-divider-color); border-left: 4px solid var(--global-theme-color); border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; background: var(--global-bg-color); transition: transform 0.2s; }
 .post .post-list li:hover { transform: translateY(-3px); }
-.post .post-list li h3 { margin-top: 0; }
+.post .post-list li h3 { margin-top: 0; font-size: 1.5rem; }
+.post .post-list li p { font-size: 1rem; }
+.post .post-list li p.post-meta { font-size: 0.9rem; }
+.post .tag-category-list { font-size: 1rem; }
 .post > div[style*="text-align: center"] { border: 1px dashed var(--global-theme-color); border-radius: 12px; padding: 1.5rem; background: var(--global-bg-color); }
+.post > div[style*="text-align: center"] p { font-size: 1rem; }
 </style>
 
 {% include page_bg.liquid theme="blog" %}
+{% include post_art.liquid %}
