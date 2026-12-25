@@ -102,6 +102,15 @@ pagination:
 .post .tag-category-list { font-size: 0.85rem; }
 .post > div[style*="text-align: center"] { border: 1px dashed var(--global-theme-color); border-radius: 12px; padding: 1.5rem; background: var(--global-bg-color); }
 .post > div[style*="text-align: center"] p { font-size: 0.85rem; }
+
+/* Uniform sizes, matching the other pages */
+.post .header-bar h1 { font-size: 2.5rem !important; }
+.post .header-bar h2 { font-size: 1rem !important; font-weight: 400 !important; }
+.post .post-list li h3 { font-size: 1.5rem !important; }
+.post .post-list li p { font-size: 1rem !important; }
+.post .post-list li p.post-meta { font-size: 0.9rem !important; }
+.post .tag-category-list, .post .tag-category-list a { font-size: 1rem !important; }
+.post > div[style*="text-align: center"] p { font-size: 1rem !important; }
 </style>
 
 {% include page_bg.liquid theme="blog" %}
