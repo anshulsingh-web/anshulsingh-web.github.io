@@ -80,3 +80,6 @@ The silence of the Kedarkantha had been filled with a richer kind of data the cr
 > "Two things fill the mind with ever new and increasing admiration and awe, the more often and steadily we reflect upon them: **the starry heavens above me and the moral law within me.**"
 >
 > — **Immanuel Kant**, *Critique of Practical Reason*
+>
+
+{% include post_art.liquid %}
