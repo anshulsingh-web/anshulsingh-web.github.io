@@ -44,3 +44,5 @@ courses:
 <p class="teach-date">{{ item.period }}</p>
 </div>
 {% endfor %}
+
+{% include page_bg.liquid theme="teaching" %}
